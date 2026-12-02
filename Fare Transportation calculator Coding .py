@@ -13,21 +13,15 @@ Features:
 Install:
     pip install customtkinter requests tkintermapview flexpolyline
 
+Install:
+    pip install googlemaps
+    
+Install:
+    pip install polyline
+    
 Run:
     python routefinder_jamaica.py
 
-API key:
-    Create a HERE account and an API key:
-    https://platform.here.com/
-    Paste the key into the API Key field in the application.
-
-Important:
-- HERE's published Traffic API coverage list does not currently identify Jamaica.
-  The app reports traffic-data errors/empty results honestly; it does NOT treat
-  missing incident data as proof that roads are clear.
-- Bus/route-taxi/private-taxi fares are configurable estimates, not official live
-  fares. Edit FARE_SETTINGS below to match verified Jamaican fare information.
-- HERE routing and traffic availability/coverage can vary by location and plan.
 """
 
 import os
@@ -43,18 +37,138 @@ import requests
 import customtkinter as ctk
 import tkintermapview
 import flexpolyline
+import polyline
+
+import googlemaps
+import gmplot
+import sys
+import os
+from datetime import datetime
+
+def main():
+    # --- Step 1: API Key ---
+    API_KEY = "AIzaSyAaNOTD7aIqIqhDBNiSp0Bn9Ga-zqONJhc"
+    if not API_KEY.strip():
+        print("Error: Please provide a valid Google Maps API key.")
+        sys.exit(1)
+
+    # --- Step 2: Initialize Google Maps client ---
+    try:
+        gmaps = googlemaps.Client(key=AIzaSyAaNOTD7aIqIqhDBNiSp0Bn9Ga-zqONJhc)
+    except Exception as e:
+        print(f"Error initializing Google Maps client: {e}")
+        sys.exit(1)
+
+    # --- Step 3: Get multiple locations ---
+    print("Enter locations (at least 2). Press Enter after each. Type 'done' when finished:")
+    locations = []
+    while True:
+        loc = input("> ").strip()
+        if loc.lower() == "done":
+            break
+        if loc:
+            locations.append(loc)
+
+    if len(locations) < 2:
+        print("Error: You must enter at least two locations.")
+        sys.exit(1)
+
+    # --- Step 4: Geocode all locations ---
+    coords = []
+    for loc in locations:
+        try:
+            geocode_result = gmaps.geocode(loc)
+            if not geocode_result:
+                print(f"No results found for '{loc}'. Skipping.")
+                continue
+            lat = geocode_result[0]['geometry']['location']['lat']
+            lng = geocode_result[0]['geometry']['location']['lng']
+            coords.append((lat, lng))
+            print(f"Coordinates for '{loc}': {lat}, {lng}")
+        except Exception as e:
+            print(f"Error geocoding '{loc}': {e}")
+
+    if len(coords) < 2:
+        print("Error: Not enough valid locations to plot a route.")
+        sys.exit(1)
+
+    # --- Step 5: Get directions ---
+    try:
+        directions_result = gmaps.directions(
+            locations[0],
+            locations[-1],
+            waypoints=locations[1:-1],
+            mode="driving",
+            departure_time=datetime.now()
+        )
+    except Exception as e:
+        print(f"Error fetching directions: {e}")
+        sys.exit(1)
+
+    # --- Step 6: Extract route path ---
+    route_path = []
+    try:
+        for step in directions_result[0]['legs']:
+            for s in step['steps']:
+                polyline = s['polyline']['points']
+                route_path.extend(gmaps.decode_polyline(polyline))
+    except Exception as e:
+        print(f"Error decoding route: {e}")
+        sys.exit(1)
+
+    # --- Step 7: Plot map ---
+    try:
+        # Center map at first location
+        gmap = gmplot.GoogleMapPlotter(coords[0][0], coords[0][1], 13)
+
+        # Add markers for all locations
+        for lat, lng in coords:
+            gmap.marker(lat, lng)
+
+        # Draw route
+        route_latitudes = [p['lat'] for p in route_path]
+        route_longitudes = [p['lng'] for p in route_path]
+        gmap.plot(route_latitudes, route_longitudes, 'blue', edge_width=3)
+
+        # Save map
+        gmap.draw("route_map.html")
+        print("Route map saved as 'route_map.html'. Open it in your browser.")
+    except Exception as e:
+        print(f"Error creating map: {e}")
+        sys.exit(1)
+
+def main():
+    try:
+        initialize_database()
+        login = LoginWindow()
+        login.mainloop()
+    except sqlite3.Error as error:
+        messagebox.showerror(
+            "Database Error",
+            f"Unable to start the application: {error}"
+        )
+
+
+if __name__ == "__main__":
+    main()
 
 
 # ----------------------------- CONFIGURATION -----------------------------
 
 APP_NAME = "RouteFinder Jamaica"
 DB_FILE = "routefinder_users.db"
-HERE_BASE = "https://router.hereapi.com/v8"
-GEOCODE_URL = "https://geocode.search.hereapi.com/v1/geocode"
-INCIDENTS_URL = "https://data.traffic.hereapi.com/v7/incidents"
+# GOOGLE MAPS API CONFIGURATION
 
-# Demonstration estimates in Jamaican dollars. Replace with verified fare data.
-# These are deliberately editable and are NOT official current fares.
+GOOGLE_GEOCODING_URL = (
+    "https://maps.googleapis.com/maps/api/geocode/json"
+)
+
+GOOGLE_ROUTES_URL = (
+    "https://routes.googleapis.com/directions/v2:computeRoutes"
+)
+
+GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "")
+
 FARE_SETTINGS = {
     "Bus (estimated)": {"base": 100, "per_km": 18, "minimum": 100},
     "Route taxi (estimated)": {"base": 150, "per_km": 35, "minimum": 150},
@@ -162,86 +276,185 @@ def get_history(username: str):
         ).fetchall()
 
 
-# ----------------------------- HERE API HELPERS -----------------------------
+# ----------------------------- GOOGLE MAPS API HELPERS -----------------------------
 
-def here_geocode(query: str, api_key: str):
+def google_geocode(query: str, api_key: str):
+    """Convert a location name into latitude and longitude."""
+
+    if not query.strip():
+        raise ValueError("Location cannot be empty.")
+
     response = requests.get(
-        GEOCODE_URL,
-        params={"q": query, "apiKey": api_key, "limit": 1},
-        timeout=25
+        GOOGLE_GEOCODING_URL,
+        params={
+            "address": query,
+            "key": api_key
+        },
+        timeout=20
     )
+
     response.raise_for_status()
-    items = response.json().get("items", [])
-    if not items:
-        raise ValueError(f"Could not find this location: {query}")
-    item = items[0]
-    position = item.get("position", {})
-    if "lat" not in position or "lng" not in position:
-        raise ValueError(f"No coordinates were returned for: {query}")
+    data = response.json()
+
+    if data.get("status") != "OK":
+        raise ValueError(
+            f"Google Geocoding error: {data.get('status')}"
+        )
+
+    location = data["results"][0]["geometry"]["location"]
+
     return {
-        "lat": float(position["lat"]),
-        "lng": float(position["lng"]),
-        "label": item.get("title", query)
+        "lat": location["lat"],
+        "lng": location["lng"]
     }
 
 
-def get_route(origin, destination, api_key, routing_mode="fast", alternatives=0):
-    params = {
-        "transportMode": "car",
-        "origin": f"{origin['lat']},{origin['lng']}",
-        "destination": f"{destination['lat']},{destination['lng']}",
-        "routingMode": routing_mode,
-        "departureTime": "now",
-        "return": "summary,polyline",
-        "apiKey": api_key,
-    }
-    if alternatives:
-        params["alternatives"] = alternatives
+def get_route(origin, destination, api_key,
+              travel_mode="DRIVE", alternatives=False):
 
-    response = requests.get(f"{HERE_BASE}/routes", params=params, timeout=35)
+    """Calculate routes using Google Maps Routes API."""
+
+    if not api_key.strip():
+        raise ValueError("Google Maps API key is missing.")
+
+    request_data = {
+        "origin": {
+            "location": {
+                "latLng": {
+                    "latitude": origin["lat"],
+                    "longitude": origin["lng"]
+                }
+            }
+        },
+
+        "destination": {
+            "location": {
+                "latLng": {
+                    "latitude": destination["lat"],
+                    "longitude": destination["lng"]
+                }
+            }
+        },
+
+        "travelMode": travel_mode,
+        "computeAlternativeRoutes": alternatives,
+        "languageCode": "en",
+        "units": "METRIC"
+    }
+
+    # Traffic-aware routing is supported for driving.
+    if travel_mode == "DRIVE":
+        request_data["routingPreference"] = "TRAFFIC_AWARE"
+
+    headers = {
+        "Content-Type": "application/json",
+        "X-Goog-Api-Key": api_key,
+        "X-Goog-FieldMask": (
+            "routes.duration,"
+            "routes.distanceMeters,"
+            "routes.polyline.encodedPolyline,"
+            "routes.travelAdvisory"
+        )
+    }
+
+    response = requests.post(
+        GOOGLE_ROUTES_URL,
+        json=request_data,
+        headers=headers,
+        timeout=35
+    )
+
     response.raise_for_status()
-    routes = response.json().get("routes", [])
-    if not routes:
-        raise ValueError("HERE did not return a route for this journey.")
-    return routes
 
+    data = response.json()
 
-def get_incidents(origin, destination, api_key):
-    # A bounding box around the journey endpoints, expanded to include nearby roads.
-    west = min(origin["lng"], destination["lng"]) - 0.04
-    east = max(origin["lng"], destination["lng"]) + 0.04
-    south = min(origin["lat"], destination["lat"]) - 0.04
-    north = max(origin["lat"], destination["lat"]) + 0.04
+    if not data.get("routes"):
+        raise ValueError("Google Maps did not return a route.")
 
-    params = {
-        "in": f"bbox:{west},{south},{east},{north}",
-        "locationReferencing": "shape",
-        "apiKey": api_key,
+    return data["routes"]
+
+def get_traffic_info(origin, destination, api_key):
+    """Retrieve Google traffic speed information along a driving route."""
+
+    request_data = {
+        "origin": {
+            "location": {
+                "latLng": {
+                    "latitude": origin["lat"],
+                    "longitude": origin["lng"]
+                }
+            }
+        },
+        "destination": {
+            "location": {
+                "latLng": {
+                    "latitude": destination["lat"],
+                    "longitude": destination["lng"]
+                }
+            }
+        },
+        "travelMode": "DRIVE",
+        "routingPreference": "TRAFFIC_AWARE_OPTIMAL",
+        "extraComputations": ["TRAFFIC_ON_POLYLINE"]
     }
-    response = requests.get(INCIDENTS_URL, params=params, timeout=30)
+
+    headers = {
+        "Content-Type": "application/json",
+        "X-Goog-Api-Key": api_key,
+        "X-Goog-FieldMask": (
+            "routes.duration,"
+            "routes.distanceMeters,"
+            "routes.polyline.encodedPolyline,"
+            "routes.travelAdvisory.speedReadingIntervals"
+        )
+    }
+
+    response = requests.post(
+        GOOGLE_ROUTES_URL,
+        json=request_data,
+        headers=headers,
+        timeout=35
+    )
+
     response.raise_for_status()
-    return response.json().get("results", [])
+    data = response.json()
+
+    if not data.get("routes"):
+        raise ValueError("Google did not return traffic route information.")
+
+    return data["routes"][0].get(
+        "travelAdvisory", {}
+    ).get("speedReadingIntervals", [])
 
 
 def route_summary(route):
-    sections = route.get("sections", [])
-    duration = sum(s.get("summary", {}).get("duration", 0) for s in sections)
-    length = sum(s.get("summary", {}).get("length", 0) for s in sections)
-    base_duration = sum(s.get("summary", {}).get("baseDuration", 0) for s in sections)
+    """Read distance and duration from Google's route response."""
+
+    duration_text = route.get("duration", "0s")
+    duration = int(float(duration_text.rstrip("s")))
+
+    length = route.get("distanceMeters", 0)
+
+    # Google may not return a separate base duration.
+    base_duration = duration
+
     return duration, length, base_duration
 
 
 def decode_route(route):
-    points = []
-    for section in route.get("sections", []):
-        encoded = section.get("polyline")
-        if encoded:
-            try:
-                decoded = flexpolyline.decode(encoded)
-                points.extend([(float(lat), float(lng)) for lat, lng in decoded])
-            except Exception:
-                continue
-    return points
+    """Decode Google's route polyline for the map."""
+
+    encoded = route.get("polyline", {}).get(
+        "encodedPolyline"
+    )
+
+    if not encoded:
+        return []
+
+    try:
+        return polyline.decode(encoded)
+    except Exception:
+        return []
 
 
 def format_duration(seconds):
@@ -368,7 +581,7 @@ class RouteFinderApp(ctk.CTk):
         self.minsize(1120, 740)
         self.configure(fg_color=COLORS["background"])
 
-        self.api_key_var = ctk.StringVar(value=os.getenv("HERE_API_KEY", ""))
+        self.api_key_var = ctk.StringVar(value=os.getenv("GOOGLE_MAPS_API_KEY", ""))
         self.origin_var = ctk.StringVar()
         self.destination_var = ctk.StringVar()
         self.status_var = ctk.StringVar(value="Enter two locations to compare routes.")
@@ -431,11 +644,11 @@ class RouteFinderApp(ctk.CTk):
         self.destination_entry.pack(fill="x", padx=18, pady=6)
         self.destination_entry.bind("<Return>", lambda _e: self.search_routes())
 
-        ctk.CTkLabel(search_card, text="HERE API key",
+        ctk.CTkLabel(search_card, text="Google Maps API key",
                      text_color=COLORS["muted"], font=ctk.CTkFont(size=12)).pack(
                          anchor="w", padx=18, pady=(8, 3))
         self.api_entry = ctk.CTkEntry(search_card, textvariable=self.api_key_var,
-                                      placeholder_text="Paste your HERE API key", show="•",
+                                      placeholder_text="Paste your Google Maps API key", show="•",
                                       height=38)
         self.api_entry.pack(fill="x", padx=18, pady=(0, 8))
         ctk.CTkButton(search_card, text="Find routes and check traffic",
@@ -550,7 +763,7 @@ class RouteFinderApp(ctk.CTk):
             return
         if not api_key:
             messagebox.showwarning("API key required",
-                "Enter your HERE API key. You can create one at platform.here.com.")
+                "Enter your Google maps API key. You can create one at platform.here.com.")
             return
 
         self.status_var.set("Searching locations, calculating routes and checking traffic…")
@@ -562,35 +775,71 @@ class RouteFinderApp(ctk.CTk):
             daemon=True
         ).start()
 
-    def route_worker(self, origin_text, destination_text, api_key):
-        try:
-            origin = here_geocode(origin_text, api_key)
-            destination = here_geocode(destination_text, api_key)
+    def route_worker(self, origin_text, destination_text,
+                 api_key, transport_mode):
 
-            # Traffic-aware fast alternatives plus a separate shortest-distance option.
-            fast_routes = get_route(origin, destination, api_key, "fast", alternatives=2)
-            short_routes = get_route(origin, destination, api_key, "short", alternatives=0)
+    try:
+        origin = google_geocode(origin_text, api_key)
+        destination = google_geocode(destination_text, api_key)
 
+        # Google does not have a separate TAXI or COASTER
+        # travel mode. These use road-route approximations.
+        if transport_mode == "JUTC Bus":
+            google_mode = "TRANSIT"
+        else:
+            google_mode = "DRIVE"
+
+        fast_routes = get_route(
+            origin,
+            destination,
+            api_key,
+            travel_mode=google_mode,
+            alternatives=False
+        )
+
+        short_routes = []
+
+        # Traffic information is available for driving routes.
+        if google_mode == "DRIVE":
             try:
-                incidents = get_incidents(origin, destination, api_key)
+                incidents = get_traffic_info(
+                    origin, destination, api_key
+                )
                 incident_status = "ok"
                 incident_error = ""
+
             except Exception as exc:
                 incidents = []
                 incident_status = "unavailable"
                 incident_error = str(exc)
+        else:
+            incidents = []
+            incident_status = "unavailable"
+            incident_error = (
+                "Google driving traffic information is not "
+                "being used to confirm public transport conditions."
+            )
 
-            self.after(0, lambda: self.show_results(
-                origin_text, destination_text, origin, destination,
-                fast_routes, short_routes, incidents, incident_status, incident_error
-            ))
-        except Exception as exc:
-            self.after(0, lambda: self.show_error(str(exc)))
+        self.after(0, lambda: self.show_results(
+            origin_text,
+            destination_text,
+            origin,
+            destination,
+            fast_routes,
+            short_routes,
+            incidents,
+            incident_status,
+            incident_error,
+            transport_mode
+        ))
+
+    except Exception as exc:
+        self.after(0, lambda: self.show_error(str(exc)))
 
     def show_error(self, error):
         self.status_var.set("Could not complete the route search.")
         messagebox.showerror("Route search error",
-            f"{error}\n\nCheck your internet connection, HERE API key, account access and API quota.")
+            f"{error}\n\nCheck your internet connection, Google Maps API key, account access and API quota.")
 
     def show_results(self, origin_text, destination_text, origin, destination,
                      fast_routes, short_routes, incidents, incident_status, incident_error):
@@ -627,7 +876,7 @@ class RouteFinderApp(ctk.CTk):
         if incident_status == "ok":
             self.status_var.set(
                 f"Found {len(self.route_data)} route option(s). "
-                f"Traffic API returned {len(incidents)} incident(s)."
+                f"Google Maps returned {len(incidents)} traffic speed incident(s)."
             )
         else:
             self.status_var.set(
@@ -718,43 +967,49 @@ class RouteFinderApp(ctk.CTk):
         self.incident_text.insert("end", text)
         self.incident_text.configure(state="disabled")
 
-    def display_incidents(self, incidents, status, error):
-        self.map_widget.delete_all_marker()
-        # Restore route endpoints after clearing markers.
-        if self.origin_coords and self.destination_coords:
-            self.map_widget.set_marker(self.origin_coords["lat"], self.origin_coords["lng"],
-                                       text="START")
-            self.map_widget.set_marker(self.destination_coords["lat"],
-                                       self.destination_coords["lng"], text="DESTINATION")
+    def display_incidents(self, traffic_data, status, error):
 
-        if status != "ok":
-            self.set_incident_text(
-                "LIVE TRAFFIC STATUS: UNAVAILABLE\n\n"
-                "The traffic service did not return usable incident data. This does NOT mean "
-                "the roads are clear.\n\n"
-                f"Details: {error[:500]}"
-            )
-            return
+    if status != "ok":
+        self.set_incident_text(
+            "LIVE TRAFFIC INFORMATION: UNAVAILABLE\n\n"
+            "Google Maps did not return usable traffic information.\n\n"
+            "This does NOT mean that roads are clear.\n\n"
+            f"Details: {error[:500]}"
+        )
+        return
 
-        if not incidents:
-            self.set_incident_text(
-                "The traffic API returned no incidents in the searched area at this time.\n\n"
-                "This is not a guarantee that every road is clear. Check local traffic reports "
-                "before travelling."
-            )
-            return
+    if not traffic_data:
+        self.set_incident_text(
+            "TRAFFIC INFORMATION: NO SPEED DATA RETURNED\n\n"
+            "Google did not return traffic speed intervals "
+            "for this route.\n\n"
+            "Roads are NOT confirmed clear."
+        )
+        return
 
-        lines = [f"{len(incidents)} traffic incident(s) returned:\n"]
-        for i, item in enumerate(incidents, start=1):
-            desc = incident_description(item)
-            lines.append(f"{i}. {desc}")
-            pos = incident_position(item)
-            if pos:
-                try:
-                    self.map_widget.set_marker(pos[0], pos[1], text=f"Incident {i}")
-                except Exception:
-                    pass
-        self.set_incident_text("\n\n".join(lines))
+    lines = ["GOOGLE MAPS LIVE TRAFFIC INFORMATION:\n"]
+
+    for index, item in enumerate(traffic_data, start=1):
+
+        speed = item.get("speed", "UNKNOWN")
+
+        if speed == "NORMAL":
+            description = "Normal traffic flow"
+
+        elif speed == "SLOW":
+            description = "Slow traffic"
+
+        elif speed == "TRAFFIC_JAM":
+            description = "Heavy traffic congestion"
+
+        else:
+            description = "Traffic conditions unknown"
+
+        lines.append(
+            f"{index}. {description}"
+        )
+
+    self.set_incident_text("\n\n".join(lines))
 
     def sign_out(self):
         self.destroy()
