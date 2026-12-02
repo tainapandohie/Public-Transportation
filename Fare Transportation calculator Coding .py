@@ -170,9 +170,10 @@ GOOGLE_ROUTES_URL = (
 GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY", "")
 
 FARE_SETTINGS = {
-    "Bus (estimated)": {"base": 100, "per_km": 18, "minimum": 100},
-    "Route taxi (estimated)": {"base": 150, "per_km": 35, "minimum": 150},
-    "Private taxi (estimated)": {"base": 400, "per_km": 110, "minimum": 400},
+    " JUTC Bus (estimated)": {"base": 100, "minimum": 100},
+    "Route taxi (estimated)": {"base": 150, "minimum": 150},
+    "Coaster Bus (estimated)": {"base": 150, "minimum": 150},
+    "Private taxi (estimated)": {"base": 500, "minimum": 500},
 }
 
 COLORS = {
@@ -513,6 +514,8 @@ class LoginWindow(ctk.CTk):
         self.minsize(420, 540)
         self.configure(fg_color=COLORS["background"])
         self.center_window()
+        self.login_attempts = 0
+        self.max_attempts = 5
 
         card = ctk.CTkFrame(self, fg_color=COLORS["panel"], corner_radius=22,
                             border_width=1, border_color=COLORS["border"])
@@ -533,6 +536,10 @@ class LoginWindow(ctk.CTk):
 
         ctk.CTkButton(card, text="Sign in", height=44, corner_radius=10,
                       command=self.login).pack(fill="x", padx=35, pady=(18, 8))
+        ctk.CTkButton(card, text="Forgot Password", height=35,
+                      fg_color="transparent", hover_color=COLORS["Soft_blue"],
+                      text_color=COLORS["Primary"], commanf=self.recover_account
+                     ).pack(fill="x", padx=35, pady=5)
         ctk.CTkButton(card, text="Create a new account", height=42,
                       fg_color=COLORS["soft_blue"], hover_color="#DCEBFA",
                       text_color=COLORS["primary"], command=self.register).pack(
@@ -550,10 +557,163 @@ class LoginWindow(ctk.CTk):
     def login(self):
         username = self.username.get().strip()
         password = self.password.get()
-        if verify_login(username, password):
-            self.destroy()
-            app = RouteFinderApp(username)
+        if not username or not password:
+            self.login_attempts += 1 
+            messagebox.showerror("Invalid Username or Password",
+                                 "Invalid Username or password. Both fields are required.")
+                                 self.check_attempt_limit(username)
+                                 return
+            try:
+                if verify_login(username, password):
+                    self.login_attempts = 0
+                    self.destroy()
+                    app = RouteFinderApp(username)
             app.mainloop()
+            return
+            record_failed_attempt(username)
+except (RuntimeError, sqlite3.Error) as 
+exc:
+    messagebox.showerror("Account Error", str(exc))
+return
+
+ self.login_attempts += 1
+messagebox.showerror(
+    "Invalid Username or Password",
+    f"Invalid Username or Password.
+    Attempt {self.login_attempts} of {self.max_attempts}."
+)
+self.password.delete(0, "end")
+self.check_attempts_limit(username)
+
+def check_attempt_limit(self, username):
+    if self,login_attempts >=
+    self.max_attempts:
+    messagebox.showwarning(
+        "Account recovery required",
+        "You have used all five login attempts. Verify your registered four-digit PIN to create a new password."
+    )
+    self,recover_account()
+    self.login_attempts + 0
+
+    def recover_account(self):
+        recovery = ctk,CTKToplevel(self)
+        recovery.title("Recover account")
+        recovery.geometry("380x360")
+        recovery.transient(self)
+        recovery.grab_set()
+
+        ctk.CTKLabel(recovery, text="Account recovery",
+                     font=ctk.CTkFont(size=22, weight="bold")).pack(pady=(22, 12))
+        user_entry = ctk.CTkEntry(recovery, placeholder_text="Account username", width=280)
+        user_entry.pack(pady=8)
+        pin_entry = ctk.CTkEntry(recovery, placeholder_text="4-digit security PIN",
+                                 show="â", width=280)
+        pin_entry.pack(pady=8)
+        new_password_entry = ctk.CTkEntry(recovery, placeholder_text="New password (8+ characters)",
+                                          show="â", width=280)
+        new_password_entry.pack(pady=8)
+        confirm_entry = ctk.CTkEntry(recovery, placeholder_text="Confirm new password",
+                                     show="â", width=280)
+        confirm_entry.pack(pady=8)
+
+        def submit_recovery():
+    account_username = user_entry.get().strip()
+    pin = pin_entry.get().strip()
+    new_password = new_password_entry.get()
+    confirmation = confirm_entry.get()
+
+    # Validate empty fields
+    if not account_username or not pin or not new_password or not confirmation:
+        messagebox.showerror(
+            "Missing Information",
+            "Please complete all fields.",
+            parent=recovery
+        )
+        return
+
+    # Validate four-digit PIN
+    if not pin.isdigit() or len(pin) != 4:
+        messagebox.showerror(
+            "Invalid PIN",
+            "Your security PIN must contain exactly four digits.",
+            parent=recovery
+        )
+        return
+
+    # Check password length
+    if len(new_password) < 8:
+        messagebox.showerror(
+            "Weak Password",
+            "Your new password must contain at least 8 characters.",
+            parent=recovery
+        )
+        return
+
+    # Confirm new password
+    if new_password != confirmation:
+        messagebox.showerror(
+            "Password Mismatch",
+            "Your passwords do not match.",
+            parent=recovery
+        )
+        return
+
+    try:
+        # Verify registered username and PIN
+        if not verify_recovery_pin(account_username, pin):
+            messagebox.showerror(
+                "Verification Failed",
+                "Incorrect username or four-digit PIN.",
+                parent=recovery
+            )
+            return
+
+        # Save the new password
+        reset_password(account_username, new_password)
+
+        messagebox.showinfo(
+            "Password Successfully Reset",
+            "Your new password has been saved successfully!\n\n"
+            "You can now return to the login screen and sign in "
+            "using your new password.",
+            parent=recovery
+        )
+
+        # Automatically fill in the username
+        self.username.delete(0, "end")
+        self.username.insert(0, account_username)
+
+        # Clear the old password field
+        self.password.delete(0, "end")
+
+        # Close recovery window
+        recovery.destroy()
+
+    except (ValueError, RuntimeError, sqlite3.Error) as exc:
+        messagebox.showerror(
+            "Recovery Error",
+            str(exc),
+            parent=recovery
+        )
+
+        ctk.CTkButton(recovery, text="Verify PIN and reset password",
+                      command=submit_recovery, width=280).pack(pady=14)
+
+    def register(self):
+        username = self.username.get().strip()
+        password = self.password.get()
+        pin = ctk.CTkInputDialog(text="Create a 4-digit security PIN for account recovery:",
+                                 title="Security PIN").get_input()
+        if pin is None:
+            return
+        try:
+            create_account(username, password, pin.strip())
+            messagebox.showinfo("Account created",
+                                "Your account was created. Your 4-digit PIN can be used to reset your password after five failed login attempts.")
+            self.password.delete(0, "end")
+        except (ValueError, RuntimeError, sqlite3.Error) as exc:
+            messagebox.showerror("Could not create account", str(exc))
+        
         else:
             messagebox.showerror("Sign in unsuccessful",
                                  "The username or password is incorrect.")
@@ -561,12 +721,16 @@ class LoginWindow(ctk.CTk):
     def register(self):
         username = self.username.get().strip()
         password = self.password.get()
+        pin = ctk.CTKInputDialog(text="Create a 4-digit security PIN for account recovery:",
+                                 title="Security PIN").
+        if pin is None: return
+            
         try:
-            create_account(username, password)
+            create_account(username, password, pin.strip())
             messagebox.showinfo("Account created",
-                                "Your account was created. You can now sign in.")
-            self.password.delete(0, "end")
-        except ValueError as exc:
+                                "Your account was created. Your 4-digit PIN can be used to reset your password after five failed login attempts."
+                                 self.password.delete(0, "end")
+        except ValueError, RuntimeError, sqlite3.Error) as exc:
             messagebox.showerror("Could not create account", str(exc))
 
 
