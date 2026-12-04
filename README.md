@@ -438,3 +438,18 @@ quoted directly or paraphrased. I also certify that this paper was prepared by m
 that agrade will not be assigned without the submission of this agreement.
 Student 's Signature: A.Ferron
 
+
+
+Member Contribution Report
+
+ Each member was assigned with a specific task, we each contributed to the development and documentation of the project as well as developing and reviewing the Test Plan to ensure the program functions correctly. The responsibilities were divided as follows:
+ 
+ Hierarchy Chart- Demetri Francis
+
+ IPO Chart- Jahmala Edwards
+
+ Pseudocode and Python Source Code- Taina Pandohie & Kristoff Bruce
+
+ Flowcharts- Maurice Allen
+
+ Data Dictionary- Adrian Ferron
