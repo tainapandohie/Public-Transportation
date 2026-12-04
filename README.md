@@ -57,7 +57,9 @@ Program Description
 *  Compare Routes and Calculate Fares - The program compares route options and calculates estimated transportation costs.
 *  Display Results - User views route options, traffic conditions, travel times, distances and estimated fares.
 *  Save Journey and Continue - Journey information is recorded, and the user can return to the main menu or exit.
-4. Summary of the Program's Operation
+  
+   Summary of the Program's Operation
+   
 Overall, RouteFinder operates by collecting information from the user, processing the journey details, retrieving route and traffic information through an external API, and calculating estimated transportation fares.
 The program then presents the results in an organized graphical interface, allowing users to compare available routes and choose an option based on travel time, distance, traffic conditions, and estimated cost. Users can also access their previous journey records.
 The main objective of RouteFinder is to provide a convenient transportation planning system that helps users make better decisions about their journeys while considering both travel time and transportation expenses.
@@ -66,30 +68,45 @@ Programming Concepts Used
 
 In this Project for our group RouteFinder we used the following programming concepts in our code.
 Functions - The purpose of the function was to break the program into smaller and reusable sections, in our code we used:
+
   • def main (): 
+  
   • def login(): 
+  
   • def create_account(): 
+  
   • and other def statements 
   
   Loops - The purpose of the Loops used in our programs is to keep the program running until the user exits or closes the program.
+  
   • While Loops 
+  
   • And mainloop() was used 
   
   Conditional Statements - This was used to make decisions based on user input and program conditions. Examples used in the program are: 
+  
   • If 
+  
   • Elif 
+  
   • And else 
   
   Variables - This was used to store information temporarily while the program runs. Examples of variables used in the program: 
+  
   • Username 
+  
   • Password 
+  
   • Start_location 
+  
   • Destination 
   
   Lists - This was used to store items in one variable such as: 
+  
   • List containig available routes and journey information 
   
   Dictionaries - Was used to store information using key-value pairs such as: 
+  
   • Dictionaries containing the route details, fares and transportation information. 
   
   User Input - This allows user to enter their login details and journey information, in our program, we used CustomTkinter entry fields and selection controls. 
@@ -107,6 +124,7 @@ Functions - The purpose of the function was to break the program into smaller an
 How to run the program
 
 The Python Version that was used for this project was Python 3.12.
+
   Step 1: Download Python
   Step 2: Open the Project by opening VSCode, select file and open folder, then select the folder with the RouteFinder Python File, also open the terminal
   Step 3: Required to download the required libraries for this program by entering the command in the terminal, pip install customtkinter requests tkintermapview polyline. Click enter
@@ -117,6 +135,7 @@ The Python Version that was used for this project was Python 3.12.
 Libraries used in Program
 
   The libraries used in the program were:
+  
   - Customtkinter which creates the Gui, such as the windows, buttons, input fields, tabs and navigations.
   - Requests - This was used to send HTTP requests to Google Geocoding API and Google Routes API to retrieve location, route and traffic information
   - tkintermapview - This was used to display the map and shows the selected routes, starting point and destination
@@ -131,6 +150,7 @@ Libraries used in Program
 Manual Testing and Validations are attached to this document with screenshots.
 
 Test Case
+
  1. Valid Username and Password that meets the requirements
   - Input- Create account using a username with at least 3 characters and a password with at least 8
   - Expected Output- account created successfully
@@ -160,15 +180,19 @@ Test Case
 Challenges and Lessons Learned
 
 Taina Pandohie 2607295
+
   Developing RouteFinder Jamaica improved my understanding of Python programming, API integration, GUI development, database management and troubleshooting. The challenges taught me the importance of testing, patience, proper configuration and continuous improvement when developing a functional software application. I encountered a challenge when creating and configuring the Google Maps API Key. I had to set up a Google Cloud Console, activating the necessary APIs and ensure the key was correctly entered into the Python Program as if not properly entered it can allow the code to not run. I learned how to create an API key, connect external mapping service to the python program.
 
 Maurice Allen 2111514
+
   One challenge I faced while creating the flowcharts was remembering the correct symbols and shapes to use for each process. To overcome this, I reviewed flowchart guidelines and checked examples to ensure I was using the appropriate symbols. Another challenge was organizing the flow of the system so that each step connected logically. I addressed this by planning the process before drawing the flowchart. Through this project, I learned the importance of attention to detail, proper planning, and teamwork. I also learned that working with others can help solve problems more effectively and improve the overall quality of the project.
 
 Kristoff Bruce 2602809
+
   During the development of our bus fare calculator using Python, we faced challenges such as debugging errors, combining different sections of code, and ensuring that all features worked correctly together. We also had to make sure the fare calculations were accurate and that the program was easy for users to navigate. Through teamwork and communication, we were able to identify and solve these problems. This experience taught us the importance of patience, cooperation, problem-solving, and proper planning when working on a programming project as a group. We also learned that testing and reviewing code regularly helps improve the quality and reliability of a program.
   
 Jahmala Edwards 2605781
+
   My task to converting our Public Transportation Fare Calculator and Route Information System idea into an IPO chart, meant I had to figure out how to map multi-stop fare totals, spot the cheapest trip, and catch slip-ups like bad menu picks, matching or unknown spots, dead-end routes, or an empty trip history. 
 I solved it by distinguishing what data is entered, what logic based processes should happen in the backend and what is expected to be produced. Using the IPO chart as a design technique tool for this project thought me that by penciling out major project sections into manageable pieces significantly assists with data setup, and the limits of static fare estimates much easier to observe before our source code development stage.
 
