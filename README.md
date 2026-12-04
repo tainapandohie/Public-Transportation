@@ -247,6 +247,194 @@ https://chatgpt.com/share/6b123cfd-00f0-83e9-bc80-da0268a38877?ogimg=plain
 I confirm that while AI was used for document confirmation, I have personally verified the facts, critically reviewed the content and ensured that the final submission reflects my own understanding. I have also double check with other sources to match the information that was provided is true.
 
 
+Taina Pandohie
+
 Declaration of Authorship
 
-  
+
+FACULTY: Faculty of Engineering and Computing
+
+School /Department: SCIT / UTECH
+
+Course Code & Title: Contemporary Programming CNS1001
+
+Submitted To: Wayne Thompson
+
+Submitted By: Taina Pandohie
+
+ID Number: 2607295
+
+Address: 86 Seaview Gardens Phase 2, Kingston 11
+
+Phone Number: 6582190315
+
+Date of Submission: December 4, 2026
+
+Title of Assignment: Project 2: Final Programming Project
+
+Declaration: 1 certify that I am the author of this paper and that any assistance I received in its preparation is fully
+acknowledged and disclosed in the paper. I have alsocited all sources from which I used visuals, data, ideas or words, either
+quoted directly or paraphrased. I also certify that this paper was prepared by me specifically for this course. I also understand
+that agrade will not be assigned without the submission of this agreement.
+Student 's Signature: T.Pandohie
+
+
+Maurice Allen
+
+Declaration of Authorship
+
+
+FACULTY: FENC
+
+School /Department: SCIT
+
+Course Code & Title: Contemporary Programming CNS1001
+
+Submitted To: Wayne Thompson
+
+Submitted By: Maurice Allen
+
+ID Number: 2111514
+
+Address: 12 Eltham Boulevard Eltham Park Spanish Town St.Catherine
+
+Phone Number: 8768449193
+
+Date of Submission: December 4, 2026
+
+Title of Assignment: Project 2: Final Programming Project
+
+Declaration: 1 certify that I am the author of this paper and that any assistance I received in its preparation is fully
+acknowledged and disclosed in the paper. I have alsocited all sources from which I used visuals, data, ideas or words, either
+quoted directly or paraphrased. I also certify that this paper was prepared by me specifically for this course. I also understand
+that agrade will not be assigned without the submission of this agreement.
+Student 's Signature: M.Allen
+
+
+Kristoff Bruce
+
+Declaration of Authorship
+
+
+FACULTY: FENC
+
+School /Department: SCIT
+
+Course Code & Title: Contemporary Programming CNS1001
+
+Submitted To: Wayne Thompson
+
+Submitted By: Kristoff Bruce
+
+ID Number: 2609357
+
+Address: Melrose Mews, Mandeville, Manchester
+
+Phone Number: 8768423173
+
+Date of Submission: December 4, 2026
+
+Title of Assignment: Project 2: Final Programming Project
+
+Declaration: 1 certify that I am the author of this paper and that any assistance I received in its preparation is fully
+acknowledged and disclosed in the paper. I have alsocited all sources from which I used visuals, data, ideas or words, either
+quoted directly or paraphrased. I also certify that this paper was prepared by me specifically for this course. I also understand
+that agrade will not be assigned without the submission of this agreement.
+Student 's Signature: K.Bruce
+
+
+Jahmala Edwards
+
+Declaration of Authorship
+
+
+FACULTY: FENC
+
+School /Department: SCIT
+
+Course Code & Title: Contemporary Programming CNS1001
+
+Submitted To: Wayne Thompson
+
+Submitted By: Jahmala Edwards
+
+ID Number: 2605781
+
+Address: 
+
+Phone Number: 8765243801
+
+Date of Submission: December 4, 2026
+
+Title of Assignment: Project 2: Final Programming Project
+
+Declaration: 1 certify that I am the author of this paper and that any assistance I received in its preparation is fully
+acknowledged and disclosed in the paper. I have alsocited all sources from which I used visuals, data, ideas or words, either
+quoted directly or paraphrased. I also certify that this paper was prepared by me specifically for this course. I also understand
+that agrade will not be assigned without the submission of this agreement.
+Student 's Signature: J.Edwards
+
+
+Demetri Francis
+
+Declaration of Authorship
+
+
+FACULTY: FENC
+
+School /Department: SCIT
+
+Course Code & Title: Contemporary Programming CNS1001
+
+Submitted To: Wayne Thompson
+
+Submitted By: Demetri Francis
+
+ID Number: 2605053
+
+Address: 26 Marina Drive
+
+Phone Number: 8768122520
+
+Date of Submission: December 4, 2026
+
+Title of Assignment: Project 2: Final Programming Project
+
+Declaration: 1 certify that I am the author of this paper and that any assistance I received in its preparation is fully
+acknowledged and disclosed in the paper. I have alsocited all sources from which I used visuals, data, ideas or words, either
+quoted directly or paraphrased. I also certify that this paper was prepared by me specifically for this course. I also understand
+that agrade will not be assigned without the submission of this agreement.
+Student 's Signature: D.Francis
+
+
+Adrian Ferron
+
+Declaration of Authorship
+
+
+FACULTY: FENC
+
+School /Department: SCIT
+
+Course Code & Title: Contemporary Programming CNS1001
+
+Submitted To: Wayne Thompson
+
+Submitted By: Adrian Ferron
+
+ID Number: 2609628
+
+Address: 
+
+Phone Number: 8763727532
+
+Date of Submission: December 4, 2026
+
+Title of Assignment: Project 2: Final Programming Project
+
+Declaration: 1 certify that I am the author of this paper and that any assistance I received in its preparation is fully
+acknowledged and disclosed in the paper. I have alsocited all sources from which I used visuals, data, ideas or words, either
+quoted directly or paraphrased. I also certify that this paper was prepared by me specifically for this course. I also understand
+that agrade will not be assigned without the submission of this agreement.
+Student 's Signature: A.Ferron
+
