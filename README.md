@@ -159,6 +159,19 @@ Test Case
  
 Challenges and Lessons Learned
 
+Taina Pandohie 2607295
+  Developing RouteFinder Jamaica improved my understanding of Python programming, API integration, GUI development, database management and troubleshooting. The challenges taught me the importance of testing, patience, proper configuration and continuous improvement when developing a functional software application. I encountered a challenge when creating and configuring the Google Maps API Key. I had to set up a Google Cloud Console, activating the necessary APIs and ensure the key was correctly entered into the Python Program as if not properly entered it can allow the code to not run. I learned how to create an API key, connect external mapping service to the python program.
+
+Maurice Allen 2111514
+  One challenge I faced while creating the flowcharts was remembering the correct symbols and shapes to use for each process. To overcome this, I reviewed flowchart guidelines and checked examples to ensure I was using the appropriate symbols. Another challenge was organizing the flow of the system so that each step connected logically. I addressed this by planning the process before drawing the flowchart. Through this project, I learned the importance of attention to detail, proper planning, and teamwork. I also learned that working with others can help solve problems more effectively and improve the overall quality of the project.
+
+Kristoff Bruce 2602809
+  During the development of our bus fare calculator using Python, we faced challenges such as debugging errors, combining different sections of code, and ensuring that all features worked correctly together. We also had to make sure the fare calculations were accurate and that the program was easy for users to navigate. Through teamwork and communication, we were able to identify and solve these problems. This experience taught us the importance of patience, cooperation, problem-solving, and proper planning when working on a programming project as a group. We also learned that testing and reviewing code regularly helps improve the quality and reliability of a program.
+  
+Jahmala Edwards 2605781
+  My task to converting our Public Transportation Fare Calculator and Route Information System idea into an IPO chart, meant I had to figure out how to map multi-stop fare totals, spot the cheapest trip, and catch slip-ups like bad menu picks, matching or unknown spots, dead-end routes, or an empty trip history. 
+I solved it by distinguishing what data is entered, what logic based processes should happen in the backend and what is expected to be produced. Using the IPO chart as a design technique tool for this project thought me that by penciling out major project sections into manageable pieces significantly assists with data setup, and the limits of static fare estimates much easier to observe before our source code development stage.
+
 
 AI Disclosure Statement
 
@@ -199,3 +212,8 @@ https://chatgpt.com/share/6b123cfd-00f0-83e9-bc80-da0268a38877?ogimg=plain
 1. Student Confirmation Statement
 
 I confirm that while AI was used for document confirmation, I have personally verified the facts, critically reviewed the content and ensured that the final submission reflects my own understanding. I have also double check with other sources to match the information that was provided is true.
+
+
+Declaration of Authorship
+
+  
