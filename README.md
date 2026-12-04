@@ -110,7 +110,7 @@ The Python Version that was used for this project was Python 3.12.
   Step 2: Open the Project by opening VSCode, select file and open folder, then select the folder with the RouteFinder Python File, also open the terminal
   Step 3: Required to download the required libraries for this program by entering the command in the terminal, pip install customtkinter requests tkintermapview polyline. Click enter
   Step 4:The program requires a Google Maps API, Therefore you will either create or access a Google Cloud account, Geocoding API and Routes API needs to be enabled, enable billing as well.
-  Step 5: After getting the API key search Windows PowerShell in the start windows icon and paste sx.. Then run the program
+  Step 5: After getting the API key search Windows PowerShell in the start windows icon and paste setx GOOGLE_MAPS_API_KEY "Paste the API key obtained from Google Cloud Console", this is used so that whenever in the program GOOGLE_MAPS_API_KEY comes up it auto fills the key and search google maps. after doing so you may then run the program
   Step 6: After the programs run follow the prompts on the screen presented
 
 Libraries used in Program
