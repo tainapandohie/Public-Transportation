@@ -128,7 +128,74 @@ Libraries used in Program
   - tkinter.messagebox - This displays error messages, warnings and confirmation messages to users
   - os - This provides operating-system utilities for working with environment variables and configuration.
 
-Manual Testing and Validations are attached to this document.
+Manual Testing and Validations are attached to this document with screenshots.
 
+Test Case
+ 1. Valid Username and Password that meets the requirements
+  - Input- Create account using a username with at least 3 characters and a password with at least 8
+  - Expected Output- account created successfully
+  - Actual Output - Account created successfully, user can select Login
+  - Result - "displays Gui screen"
+ 2. Invalid Username or Password
+  - Input- username less than 3 characters and password less than 8
+  - Expected Output - a pop up explaining the username and Password requirements.
+  - Actual Output- Program rejects the invalid username or password
+  - Result - Ok
+ 3. Set up 4-digit Recovery Pin
+  - Input- Create a 4-digit security PIN
+  - Expected Output - Security PIN saved successfully
+  - Actual Output - 4-didgit security PIN saved
+  - Result- Ok
+ 4. Empty Username
+  - Input- Leave the username field empty
+  - Expected Output - Display both username and password are required
+  - Actual Output -
+  - Result - Ok 
+ 5. Password Recovery
+  - Input- Enter Correct Pin and create a new password
+  - Expected output- You can now sign in using your new password
+  - Actual Output- Program displays the username validation message
+  - Result - Ok
+ 
 Challenges and Lessons Learned
-    
+
+
+AI Disclosure Statement
+
+CNS1001 – Project 2
+Student Name: Taina Pandohie ​
+Student ID Number: 2607295________
+ 
+Disclosure Question
+
+1. Name & Version of the AI Tool(s)
+
+ChatGPT (GPT-6)
+
+1. Shareable Conversation Link(s)
+
+https://chatgpt.com/share/6b123cfd-00f0-83e9-bc80-da0268a38877?ogimg=plain
+
+1. How did you use the tool? (Check all that apply)
+
+[ ] Brainstorming: Finding real-world examples or triggers of public sector drivers. 
+ 
+
+[] Structuring: Setting up the layout or editing headings for professional scanability.
+ 
+
+[ ] Drafting: Generating early textual drafts or text summaries. 
+ 
+
+[ ] Reviewing: Checking grammar, tone, or evaluating my indicators against SMART criteria. 
+ 
+
+[ ✔️] Other: (Please specify) - I used ChatGPT to provide clear instructions on how to apply Google Maps API key to our program without exposing the key
+
+1. Provide a sample prompt you used
+
+“For the transportation project where should I put the Google Maps api key and show and example.”
+
+1. Student Confirmation Statement
+
+I confirm that while AI was used for document confirmation, I have personally verified the facts, critically reviewed the content and ensured that the final submission reflects my own understanding. I have also double check with other sources to match the information that was provided is true.
