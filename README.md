@@ -30,4 +30,103 @@ will depend on the route and fare information stored and maintained in the progr
 
 Program Description
 
+  This program is called RouteFinder, this is a Python-based transportation application, it is designed to help users plan journeys and check how much the different mode of transportations would charge to reach from where they would like to move from to where they would like to travel to. This program allows the user to find available routes, compare transportation options, and calculating estimated travel fares.
 
+  The program allows users to enter their starting location and destination to view possible routes. It uses a mapping and traffic API to retrieve route information, identify traffic conditions or road blockages, and display alternative routes, including faster and longer options. The application also includes a user account system that allows individuals to create accounts, sign in, and securely access the program. It aims to make travelling easier by helping users identify suitable routes, estimated transportation costs, and make informed travel decisions.
+  
+  The Main Features of the Program includes:
+1. User Registration and Login which this allows new users to create an account, allows existing users to sign in, provides password validation and account security as well as it allows users to reset their passwords.
+2. Starting Location and Destination Selection; this allows users to enter their starting location, allows users to enter their desired destination and it also validates user input to ensure required information is provided.
+3. Available Route Display; this retrieves available routes between the selected locations displays different route options and provides estimated travel distances and journey durations.
+4. Traffic and Road Condition Updates, this uses the Google Maps API to retrieve traffic information, it identifies traffic delays and possible road blockages where it is supported by the API and it helps users identify routes with less traffic.
+5. Alternative Route Comparison, this feature allows users to compare faster and longer routes, displays estimated journey times and distances and helps users select the most suitable route.
+6. Transportation Fare Calculator, this calculates estimated transportation fares, allows users to compare the costs of different route options and helps users identify more affordable travel options.
+7. Previous Journey Records, this maintains records of previous journeys, allows users to review previously selected routes and journey information.
+8. User-Friendly Graphical Interface uses CustomTkinter to provide a graphical user interface (GUI) and uses a simple layout with light colours as well as it provides buttons, input fields, and navigation options to make the application easier to use.
+
+   The Flow of the Program
+   
+  The Overall Flow of the Program; the program follows a structured sequence, beginning with user authentication and continuing through journey planning and fare calculation.
+* Start Program - Application launches and displays the main interface.
+*  User Authentication - User signs in or creates an account. Password reset is available if needed.
+*  Main Menu - User selects the journey planning or previous journeys option.
+*  Enter Journey Details - User enters their starting location and destination.
+*  Retrieve Route Information - Google Maps API retrieves available routes, distances, estimated times and traffic information.
+*  Compare Routes and Calculate Fares - The program compares route options and calculates estimated transportation costs.
+*  Display Results - User views route options, traffic conditions, travel times, distances and estimated fares.
+*  Save Journey and Continue - Journey information is recorded, and the user can return to the main menu or exit.
+4. Summary of the Program's Operation
+Overall, RouteFinder operates by collecting information from the user, processing the journey details, retrieving route and traffic information through an external API, and calculating estimated transportation fares.
+The program then presents the results in an organized graphical interface, allowing users to compare available routes and choose an option based on travel time, distance, traffic conditions, and estimated cost. Users can also access their previous journey records.
+The main objective of RouteFinder is to provide a convenient transportation planning system that helps users make better decisions about their journeys while considering both travel time and transportation expenses.
+
+Programming Concepts Used
+
+In this Project for our group RouteFinder we used the following programming concepts in our code.
+Functions - The purpose of the function was to break the program into smaller and reusable sections, in our code we used:
+  • def main (): 
+  • def login(): 
+  • def create_account(): 
+  • and other def statements 
+  
+  Loops - The purpose of the Loops used in our programs is to keep the program running until the user exits or closes the program.
+  • While Loops 
+  • And mainloop() was used 
+  
+  Conditional Statements - This was used to make decisions based on user input and program conditions. Examples used in the program are: 
+  • If 
+  • Elif 
+  • And else 
+  
+  Variables - This was used to store information temporarily while the program runs. Examples of variables used in the program: 
+  • Username 
+  • Password 
+  • Start_location 
+  • Destination 
+  
+  Lists - This was used to store items in one variable such as: 
+  • List containig available routes and journey information 
+  
+  Dictionaries - Was used to store information using key-value pairs such as: 
+  • Dictionaries containing the route details, fares and transportation information. 
+  
+  User Input - This allows user to enter their login details and journey information, in our program, we used CustomTkinter entry fields and selection controls. 
+  
+  Output - This displays the information to the user, we used label.configure(), CTklabel, and message displays in our program. 
+  
+  Exception Handling - This was used to handle errors without unexpectedly stopping the program. In our program, we used try and except.
+  
+  File or Database Handling - We used this to store the user accounts and previous journey records. We used the SQlite and SQL commands. 
+  
+  API Integration - We used this to retrieve geographical, routing, and traffic information; we used requests and Google Maps API requests. 
+  
+  Object-Oriented Programming - We used this to organize the application and its functions into reusable structures; we used classes and objects such as RouteFinderApp.
+
+How to run the program
+
+The Python Version that was used for this project was Python 3.12.
+  Step 1: Download Python
+  Step 2: Open the Project by opening VSCode, select file and open folder, then select the folder with the RouteFinder Python File, also open the terminal
+  Step 3: Required to download the required libraries for this program by entering the command in the terminal, pip install customtkinter requests tkintermapview polyline. Click enter
+  Step 4:The program requires a Google Maps API, Therefore you will either create or access a Google Cloud account, Geocoding API and Routes API needs to be enabled, enable billing as well.
+  Step 5: After getting the API key search Windows PowerShell in the start windows icon and paste sx.. Then run the program
+  Step 6: After the programs run follow the prompts on the screen presented
+
+Libraries used in Program
+
+  The libraries used in the program were:
+  - Customtkinter which creates the Gui, such as the windows, buttons, input fields, tabs and navigations.
+  - Requests - This was used to send HTTP requests to Google Geocoding API and Google Routes API to retrieve location, route and traffic information
+  - tkintermapview - This was used to display the map and shows the selected routes, starting point and destination
+  - Polyline - used to decode google encoded route polylines into coordinates so routes can be displayed on the map
+  - sqlite3 - This was used to create and manage the local database used to store the user accounts and their journey history.
+  - hashlib - This is used to secure the users passwords and security PINS
+  - Threading - Runs route searches in the background so the graphical interface does not freeze while waiting for the API to respond
+  - datetime - RecordsRecords account creation dates and the dates and times of previous journey searches.
+  - tkinter.messagebox - This displays error messages, warnings and confirmation messages to users
+  - os - This provides operating-system utilities for working with environment variables and configuration.
+
+Manual Testing and Validations are attached to this document.
+
+Challenges and Lessons Learned
+    
