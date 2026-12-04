@@ -14,6 +14,7 @@ Demetri Francis 2605053 - Hierachy Chart
 Jahmala Edwards 2605781 - IPO Chart
 Adrian Ferron 2609357 - Data Dictionary
 
+
 Problem Statement
 
   Public transportation is an important part of daily life for people who depend on buses,
@@ -30,6 +31,7 @@ costs of different route options. The system will also maintain a record of prev
 users can review their travel history and refer to earlier fare estimates. The accuracy of its results
 will depend on the route and fare information stored and maintained in the program.
 
+
 Program Description
 
   This program is called RouteFinder, this is a Python-based transportation application, it is designed to help users plan journeys and check how much the different mode of transportations would charge to reach from where they would like to move from to where they would like to travel to. This program allows the user to find available routes, compare transportation options, and calculating estimated travel fares.
@@ -45,6 +47,7 @@ Program Description
 6. Transportation Fare Calculator, this calculates estimated transportation fares, allows users to compare the costs of different route options and helps users identify more affordable travel options.
 7. Previous Journey Records, this maintains records of previous journeys, allows users to review previously selected routes and journey information.
 8. User-Friendly Graphical Interface uses CustomTkinter to provide a graphical user interface (GUI) and uses a simple layout with light colours as well as it provides buttons, input fields, and navigation options to make the application easier to use.
+
 
    The Flow of the Program
    
@@ -63,6 +66,7 @@ Program Description
 Overall, RouteFinder operates by collecting information from the user, processing the journey details, retrieving route and traffic information through an external API, and calculating estimated transportation fares.
 The program then presents the results in an organized graphical interface, allowing users to compare available routes and choose an option based on travel time, distance, traffic conditions, and estimated cost. Users can also access their previous journey records.
 The main objective of RouteFinder is to provide a convenient transportation planning system that helps users make better decisions about their journeys while considering both travel time and transportation expenses.
+
 
 Programming Concepts Used
 
@@ -121,6 +125,7 @@ Functions - The purpose of the function was to break the program into smaller an
   
   Object-Oriented Programming - We used this to organize the application and its functions into reusable structures; we used classes and objects such as RouteFinderApp.
 
+
 How to run the program
 
 The Python Version that was used for this project was Python 3.12.
@@ -131,6 +136,7 @@ The Python Version that was used for this project was Python 3.12.
   Step 4:The program requires a Google Maps API, Therefore you will either create or access a Google Cloud account, Geocoding API and Routes API needs to be enabled, enable billing as well.
   Step 5: After getting the API key search Windows PowerShell in the start windows icon and paste setx GOOGLE_MAPS_API_KEY "Paste the API key obtained from Google Cloud Console", this is used so that whenever in the program GOOGLE_MAPS_API_KEY comes up it auto fills the key and search google maps. after doing so you may then run the program
   Step 6: After the programs run follow the prompts on the screen presented
+
 
 Libraries used in Program
 
@@ -146,6 +152,7 @@ Libraries used in Program
   - datetime - RecordsRecords account creation dates and the dates and times of previous journey searches.
   - tkinter.messagebox - This displays error messages, warnings and confirmation messages to users
   - os - This provides operating-system utilities for working with environment variables and configuration.
+
 
 Manual Testing and Validations are attached to this document with screenshots.
 
@@ -176,6 +183,7 @@ Test Case
   - Expected output- You can now sign in using your new password
   - Actual Output- Program displays the username validation message
   - Result - Ok
+
  
 Challenges and Lessons Learned
 
@@ -195,6 +203,7 @@ Jahmala Edwards 2605781
 
   My task to converting our Public Transportation Fare Calculator and Route Information System idea into an IPO chart, meant I had to figure out how to map multi-stop fare totals, spot the cheapest trip, and catch slip-ups like bad menu picks, matching or unknown spots, dead-end routes, or an empty trip history. 
 I solved it by distinguishing what data is entered, what logic based processes should happen in the backend and what is expected to be produced. Using the IPO chart as a design technique tool for this project thought me that by penciling out major project sections into manageable pieces significantly assists with data setup, and the limits of static fare estimates much easier to observe before our source code development stage.
+
 
 
 AI Disclosure Statement
